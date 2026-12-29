@@ -1,0 +1,59 @@
+{
+  "title": "Oracle S1",
+  "pages": [
+    {
+      "name": "SEQ",
+      "description": "Main Sequencer & MIDI Output",
+      "controls": [
+        { "id": "track_select", "label": "TRACK", "type": "select", "min": 1, "max": 6, "default": 1, "qlink": 1 },
+        { "id": "midi_channel", "label": "MIDI CH", "type": "select", "min": 1, "max": 16, "default": 1, "qlink": 2 },
+        { "id": "seq_length", "label": "STEPS", "type": "int", "min": 1, "max": 64, "default": 16, "qlink": 3 },
+        { "id": "seq_swing", "label": "SWING", "type": "percent", "min": 50, "max": 75, "default": 50, "qlink": 4 },
+        { "id": "seq_rate", "label": "DIV", "type": "enum", "values": ["1/4", "1/8", "1/16", "1/32", "1/8T", "1/16T"], "default": "1/16", "qlink": 5 },
+        { "id": "seq_prob", "label": "PROB", "type": "percent", "min": 0, "max": 100, "default": 100, "qlink": 6 },
+        { "id": "seq_gate", "label": "GATE", "type": "percent", "min": 5, "max": 100, "default": 50, "qlink": 7 },
+        { "id": "seq_mute", "label": "MUTE", "type": "toggle", "default": false, "qlink": 8 }
+      ]
+    },
+    {
+      "name": "EUCLID",
+      "description": "Euclidean Rings & Arpeggiator",
+      "controls": [
+        { "id": "euc_hits", "label": "HITS", "type": "int", "min": 0, "max": 32, "default": 5, "qlink": 1 },
+        { "id": "euc_steps", "label": "STEPS", "type": "int", "min": 1, "max": 32, "default": 16, "qlink": 2 },
+        { "id": "euc_rot", "label": "ROTATE", "type": "int", "min": 0, "max": 31, "default": 0, "qlink": 3 },
+        { "id": "arp_mode", "label": "MODE", "type": "enum", "values": ["OFF", "HARM", "INV", "STACK2", "SPIRAL", "SKIP", "MIRROR", "BOUNCE", "STAIR", "CHAOS", "TRIAD", "SHUFFL"], "default": "OFF", "qlink": 4 },
+        { "id": "arp_oct", "label": "OCT", "type": "int", "min": 1, "max": 4, "default": 1, "qlink": 5 },
+        { "id": "arp_ratchet", "label": "RATCH", "type": "int", "min": 1, "max": 4, "default": 1, "qlink": 6 },
+        { "id": "arp_vel", "label": "VEL", "type": "int", "min": 1, "max": 127, "default": 100, "qlink": 7 },
+        { "id": "arp_src", "label": "SRC", "type": "enum", "values": ["SEQ", "CHORD", "KEY"], "default": "SEQ", "qlink": 8 }
+      ]
+    },
+    {
+      "name": "GENE",
+      "description": "Generative Seed & Genre Engine",
+      "controls": [
+        { "id": "gene_genre", "label": "GENRE", "type": "enum", "values": ["AMBIENT", "IDM", "TECHNO", "DUB", "HOUSE", "ELECTRO", "GLITCH"], "default": "IDM", "qlink": 1 },
+        { "id": "gene_seed", "label": "SEED", "type": "int", "min": 0, "max": 9999, "default": 1, "qlink": 2 },
+        { "id": "gene_mutate", "label": "MUTATE", "type": "percent", "min": 0, "max": 100, "default": 0, "qlink": 3 },
+        { "id": "gene_density", "label": "DENSE", "type": "percent", "min": 0, "max": 100, "default": 50, "qlink": 4 },
+        { "id": "gene_trigger", "label": "GENERATE", "type": "button", "qlink": 5 },
+        { "id": "gene_dice", "label": "DICE", "type": "button", "qlink": 6 }
+      ]
+    },
+    {
+      "name": "DRUMS",
+      "description": "Custom .WAV Drum Sample Lanes",
+      "controls": [
+        { "id": "drum_lane", "label": "LANE", "type": "select", "min": 1, "max": 8, "default": 1, "qlink": 1 },
+        { "id": "drum_sample", "label": "SAMPLE", "type": "file_picker", "ext": ".wav", "folder": "Samples/", "qlink": 2 },
+        { "id": "drum_hits", "label": "HITS", "type": "int", "min": 0, "max": 16, "default": 4, "qlink": 3 },
+        { "id": "drum_rot", "label": "ROT", "type": "int", "min": 0, "max": 15, "default": 0, "qlink": 4 },
+        { "id": "drum_pitch", "label": "PITCH", "type": "int", "min": -12, "max": 12, "default": 0, "qlink": 5 },
+        { "id": "drum_decay", "label": "DECAY", "type": "percent", "min": 5, "max": 100, "default": 80, "qlink": 6 },
+        { "id": "drum_level", "label": "LEVEL", "type": "percent", "min": 0, "max": 100, "default": 100, "qlink": 7 },
+        { "id": "drum_mute", "label": "MUTE", "type": "toggle", "default": false, "qlink": 8 }
+      ]
+    }
+  ]
+}

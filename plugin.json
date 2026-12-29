@@ -1,0 +1,12 @@
+{
+  "name": "Oracle S1",
+  "id": "ORACLE_S1",
+  "vendor": "Oracle",
+  "version": "0.1.0",
+  "type": "instrument",
+  "category": "Sequencer",
+  "license": "GPL-3.0",
+  "audio_outputs": 2,
+  "midi_out_alsa": true,
+  "sample_directory": "Samples/"
+}
