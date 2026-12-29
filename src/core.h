@@ -18,9 +18,11 @@ extern "C" {
 #define NTRK 16u
 #endif
 
-#ifndef MO_ALL
-#define MO_ALL 1u
+#ifndef NLANE
+#define NLANE 8u
 #endif
+
+/* Do NOT #define MO_ALL — seq.c declares MO_KEYS, MO_CLOCK, MO_ALL, MO_OFF in an enum */
 
 #ifndef P_MUTE
 #define P_MUTE 0u
@@ -30,32 +32,104 @@ extern "C" {
 #define P_CSTR 1u
 #endif
 
+#ifndef P_AMODE
+#define P_AMODE 2u
+#endif
+
+#ifndef P_SCALE
+#define P_SCALE 3u
+#endif
+
+#ifndef P_ROOT
+#define P_ROOT 4u
+#endif
+
+#ifndef P_QUANT
+#define P_QUANT 5u
+#endif
+
+#ifndef P_CHRD
+#define P_CHRD 6u
+#endif
+
+#ifndef P_CVOI
+#define P_CVOI 7u
+#endif
+
+#ifndef P_VOICE
+#define P_VOICE 8u
+#endif
+
+#ifndef P_AHOLD
+#define P_AHOLD 9u
+#endif
+
 #ifndef P_COUNT
 #define P_COUNT 64u
+#endif
+
+#ifndef G_CLOCK
+#define G_CLOCK 0u
+#endif
+
+#ifndef G_STRN
+#define G_STRN 1u
+#endif
+
+#ifndef G_DJF
+#define G_DJF 2u
 #endif
 
 #ifndef MOT_DJF
 #define MOT_DJF 0u
 #endif
 
-#ifndef G_DJF
-#define G_DJF 0u
-#endif
+enum {
+    QN_OFF = 0,
+    QN_SNAP = 1,
+    QN_SEQ = 2
+};
 
-typedef struct oracle_track_stub {
+enum {
+    CD_OFF = 0,
+    CD_POW = 1
+};
+
+enum {
+    V_MONO = 0,
+    V_POLY = 1
+};
+
+typedef struct oracle_track_stub track_t;
+
+typedef struct oracle_engine_stub {
+    const char *name;
+    uint8_t oneshot;
+    int (*keys)(const track_t *t, int k);
+} engine_t;
+
+struct oracle_track_stub {
     uint8_t eng_req;
     uint8_t engine;
     uint8_t note;
     uint8_t velocity;
     uint8_t channel;
-    int32_t p[128];
+    int32_t p[256];
     int32_t pfx_pit;
     int32_t pfx_rpit;
-} track_t;
+    uint32_t arp_phys;
+    uint32_t nheld;
+    uint8_t held[16];
+    uint32_t arp_pos;
+    uint32_t arp_idx;
+};
 
-typedef struct oracle_engine_stub {
-    const char *name;
-} engine_t;
+typedef struct oracle_song_stub {
+    int32_t g[32];
+    uint32_t rec;
+    int playing;
+    int octave;
+} oracle_song_stub_t;
 
 typedef struct oracle_chain_stub {
     uint8_t running;
@@ -69,11 +143,20 @@ typedef struct oracle_param_desc_stub {
 extern track_t trk[NTRK];
 extern const engine_t ENG_DRUM;
 extern const engine_t *const ENGINES[];
+extern oracle_song_stub_t song;
 extern uint32_t trk_live;
 extern uint32_t trk_hush;
 extern uint8_t perf_m[8];
 extern oracle_chain_stub_t chain;
 extern oracle_param_desc_stub_t GP[32];
+
+static const uint16_t SCALE_MASK[] = {
+    0x0FFFu, /* Chromatic */
+    0x0AB5u, /* Major */
+    0x05ADu  /* Minor */
+};
+
+static const int32_t PM_TRN[8] = { 0 };
 
 static inline uint32_t eng_idx(uint8_t eng_req) {
     (void)eng_req;
