@@ -3,6 +3,7 @@ project(oracle_s1 C CXX)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(oracle_s1 SHARED
     src/oracle_s1.cpp
@@ -14,7 +15,7 @@ target_include_directories(oracle_s1 PRIVATE
 )
 
 target_compile_options(oracle_s1 PRIVATE
-    -include "${CMAKE_CURRENT_SOURCE_DIR}/src/core.h"
+    $<$<COMPILE_LANGUAGE:C>:-include "${CMAKE_CURRENT_SOURCE_DIR}/src/core.h">
 )
 
 find_package(ALSA QUIET)
