@@ -38,6 +38,9 @@ add_library(oracle_s1 SHARED
 target_include_directories(oracle_s1 PRIVATE
     src
 )
+target_compile_options(oracle_s1 PRIVATE
+    $<$<COMPILE_LANGUAGE:C>:-include${CMAKE_CURRENT_SOURCE_DIR}/src/core.h>
+)
 
 find_package(PkgConfig QUIET)
 if(PkgConfig_FOUND)
