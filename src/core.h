@@ -10,7 +10,31 @@
 extern "C" {
 #endif
 
-/* Minimal hardware/UI stubs for Oracle S1 (no FM-1 hardware or synth engines) */
+#ifndef NTRK
+#define NTRK 16u
+#endif
+
+typedef struct {
+    uint8_t eng_req;
+    uint8_t note;
+    uint8_t velocity;
+    uint8_t channel;
+} track_t;
+
+typedef struct {
+    const char *name;
+} engine_t;
+
+/* Minimal stubs so seq.c compiles without FM-1 synth engines */
+extern track_t trk[NTRK];
+extern const engine_t ENG_DRUM;
+extern const engine_t *const ENGINES[];
+
+static inline uint32_t eng_idx(uint8_t eng_req) {
+    (void)eng_req;
+    return 0u;
+}
+
 typedef struct {
     uint8_t note;
     uint8_t velocity;
