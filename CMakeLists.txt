@@ -26,6 +26,8 @@ target_include_directories(oracle_s1 PRIVATE
 )
 
 find_package(ALSA QUIET)
-if(ALSA_FOUND)
+if(TARGET ALSA::asound)
     target_link_libraries(oracle_s1 PRIVATE ALSA::asound)
+elseif(ALSA_FOUND AND ALSA_LIBRARIES)
+    target_link_libraries(oracle_s1 PRIVATE ${ALSA_LIBRARIES})
 endif()
