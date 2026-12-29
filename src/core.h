@@ -85,17 +85,6 @@ extern "C" {
 #endif
 
 enum {
-    QN_OFF = 0,
-    QN_SNAP = 1,
-    QN_SEQ = 2
-};
-
-enum {
-    CD_OFF = 0,
-    CD_POW = 1
-};
-
-enum {
     V_MONO = 0,
     V_POLY = 1
 };
@@ -149,14 +138,6 @@ extern uint32_t trk_hush;
 extern uint8_t perf_m[8];
 extern oracle_chain_stub_t chain;
 extern oracle_param_desc_stub_t GP[32];
-
-static const uint16_t SCALE_MASK[] = {
-    0x0FFFu, /* Chromatic */
-    0x0AB5u, /* Major */
-    0x05ADu  /* Minor */
-};
-
-static const int32_t PM_TRN[8] = { 0 };
 
 static inline uint32_t eng_idx(uint8_t eng_req) {
     (void)eng_req;
