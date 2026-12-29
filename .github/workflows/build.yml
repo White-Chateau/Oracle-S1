@@ -1,26 +1,37 @@
 name: Test Build Oracle S1
 
 on:
-  workflow_dispatch:
   push:
     branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Backup repo shim headers
+        run: |
+          mkdir -p /tmp/oracle_shims
+          cp src/core.h /tmp/oracle_shims/core.h
+
       - name: Install build tools
         run: sudo apt-get update && sudo apt-get install -y cmake g++ libasound2-dev
+
       - name: Fetch JIANT firmware sources
         run: |
           git clone --depth 1 https://github.com/juanjiant-bit/JIANT.git /tmp/JIANT
-          cp /tmp/JIANT/firmware/src/*.c /tmp/JIANT/firmware/src/*.h src/ 2>/dev/null || true
+          cp /tmp/JIANT/firmware/src/*.c src/ 2>/dev/null || true
+          cp -n /tmp/JIANT/firmware/src/*.h src/ 2>/dev/null || true
+          cp /tmp/oracle_shims/core.h src/core.h
+
       - name: Configure CMake
-        run:      - name: Debug core.h
         run: |
-          find . -maxdepth 3 -name "core.h"
-          head -n 25 src/core.h || true
+          grep -n "ORACLE_S1_CORE_H\|trk_live\|ENGINES" src/core.h || true
           cmake -B build -S .
+
       - name: Compile
         run: cmake --build build -j2
