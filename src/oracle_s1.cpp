@@ -7,6 +7,12 @@
 #include <vector>
 #include <alsa/asoundlib.h>
 
+extern "C" {
+    track_t trk[NTRK] = {};
+    const engine_t ENG_DRUM = { "DRUM" };
+    const engine_t *const ENGINES[] = { &ENG_DRUM };
+}
+
 // JIANT C headers (kept modules only; no FM/synth engines)
 extern "C" {
     #include "core.h"
