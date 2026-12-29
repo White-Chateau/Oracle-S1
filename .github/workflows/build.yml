@@ -17,6 +17,10 @@ jobs:
           git clone --depth 1 https://github.com/juanjiant-bit/JIANT.git /tmp/JIANT
           cp /tmp/JIANT/firmware/src/*.c /tmp/JIANT/firmware/src/*.h src/ 2>/dev/null || true
       - name: Configure CMake
-        run: cmake -B build -S .
+        run:      - name: Debug core.h
+        run: |
+          find . -maxdepth 3 -name "core.h"
+          head -n 25 src/core.h || true
+          cmake -B build -S .
       - name: Compile
         run: cmake --build build -j2
