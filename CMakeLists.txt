@@ -4,25 +4,17 @@ project(oracle_s1 C CXX)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 
-add_compile_options(-include "${CMAKE_CURRENT_SOURCE_DIR}/src/core.h")
-
-set(ORACLE_SOURCES
+add_library(oracle_s1 SHARED
     src/oracle_s1.cpp
     src/seq.c
 )
 
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/motion.c")
-    file(READ "${CMAKE_CURRENT_SOURCE_DIR}/src/seq.c" SEQ_CONTENT)
-    string(FIND "${SEQ_CONTENT}" "motion.c" MOTION_INCLUDED)
-    if(MOTION_INCLUDED EQUAL -1)
-        list(APPEND ORACLE_SOURCES src/motion.c)
-    endif()
-endif()
-
-add_library(oracle_s1 SHARED ${ORACLE_SOURCES})
-
 target_include_directories(oracle_s1 PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
+)
+
+target_compile_options(oracle_s1 PRIVATE
+    -include "${CMAKE_CURRENT_SOURCE_DIR}/src/core.h"
 )
 
 find_package(ALSA QUIET)
