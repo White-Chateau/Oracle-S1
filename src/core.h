@@ -48,6 +48,3 @@ void drum_smp_trigger(uint8_t lane, uint8_t velocity, int8_t pitch_semi);
 
 #ifdef __cplusplus
 }
-#endif
-
-#endif /* ORACLE_S1_CORE_H */
