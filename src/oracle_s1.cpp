@@ -6,7 +6,6 @@
 #include <string>
 #include <vector>
 #include <alsa/asoundlib.h>
-
 extern "C" {
     track_t trk[NTRK] = {};
     const engine_t ENG_DRUM = { "DRUM" };
@@ -21,6 +20,7 @@ extern "C" {
     void gen_roll_pattern(uint8_t genre, uint32_t seed, uint8_t density);
     void drum_smp_trigger(uint8_t lane, uint8_t velocity, int8_t pitch_semi);
 }
+
 
 class OracleS1Plugin {
 public:
